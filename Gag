@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow a Garden — Loading</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #1c1c1c;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+    .container {
+      text-align: center;
+    }
+    .title {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .palm {
+      font-size: 48px;
+      margin: 0 8px;
+    }
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+    .progress-bar {
+      width: 400px;
+      height: 30px;
+      background: #333;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 0 auto;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      text-align: center;
+      line-height: 30px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .footer {
+      margin-top: 10px;
+      color: #bbb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      🌴 GROW A GARDEN 🌴
+    </div>
+    <div class="subtitle">Script Loading Please Wait for a While</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="fill"></div>
+      <div class="progress-text" id="text">0%</div>
+    </div>
+  </div>
+
+  <script>
+    const fill = document.getElementById('fill');
+    const text = document.getElementById('text');
+    let progress = 0;
+
+    const interval = setInterval(() => {
+      if (progress < 100) {
+        progress++;
+        fill.style.width = progress + '%';
+        text.textContent = progress + '%';
+      } else {
+        clearInterval(interval);
+        // Lock it at 100%
+        fill.style.width = '100%';
+        text.textContent = '100%';
+      }
+    }, 80);
+  </script>
+</body>
+</html>
